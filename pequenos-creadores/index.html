@@ -261,12 +261,24 @@
     .h-sub { font-family: var(--display); font-weight: 800; font-size: 28px; margin-bottom: 16px; }
 
     /* ── THANKS ── */
-    .thanks { text-align: center; }
-    .partners { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 28px 64px; }
-    .partner-logo { height: auto; mix-blend-mode: multiply; }
-    .partner-logo.idt { width: 240px; }
-    .partner-logo.cct { width: 130px; }
-    a.partner.sync { text-decoration: none; color: var(--ink); font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 900; font-size: 34px; letter-spacing: -1px; }
+    .launch { padding: 0 0 56px; }
+    .launch-card {
+      background: #fff; border: 2.5px solid var(--ink); border-radius: 24px;
+      box-shadow: 6px 6px 0 var(--ink);
+      padding: 26px 34px 24px; text-align: center; position: relative;
+    }
+    .launch-kicker {
+      display: inline-block; font-family: var(--mono); font-weight: 700; font-size: 13px;
+      letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 14px;
+    }
+    .launch-logos { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 22px 70px; }
+    .launch-logos img { height: auto; display: block; }
+    .launch-logos .idt { width: 340px; filter: brightness(1.06) contrast(1.08); }
+    .launch-logos .cct { width: 150px; }
+    .launch-text { max-width: 720px; margin: 18px auto 0; font-size: 17px; color: var(--ink-soft); }
+    .launch-text strong { color: var(--ink); }
+    .launch-sync { margin-top: 12px; font-family: var(--mono); font-size: 13px; color: var(--ink-soft); }
+    .launch-sync a { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 900; font-size: 17px; color: var(--ink); text-decoration: none; letter-spacing: -.5px; }
 
     footer {
       border-top: 2.5px dashed rgba(27,36,48,.25);
@@ -293,6 +305,10 @@
       .modules { grid-template-columns: 1fr; }
       .games { grid-template-columns: 1fr; }
       .theme { padding: 13px 13px 11px; }
+      .launch-card { padding: 22px 18px 20px; }
+      .launch-logos { gap: 18px 30px; }
+      .launch-logos .idt { width: 240px; }
+      .launch-logos .cct { width: 110px; }
       .theme .count { font-size: 32px; }
       .theme .d { display: none; }
       .stat b { font-size: 46px; }
@@ -370,6 +386,21 @@
   </div>
 </header>
 
+<!-- LANZADORES -->
+<section class="launch">
+  <div class="wrap">
+    <div class="launch-card">
+      <span class="launch-kicker">Una iniciativa de</span>
+      <div class="launch-logos">
+        <img class="idt" src="logo-idt.jpg" alt="Intendencia Departamental de Tacuarembó" width="774" height="258" />
+        <img class="cct" src="logo-cct.jpg" alt="Centro Cultural Tacuarembó" width="196" height="176" />
+      </div>
+      <p class="launch-text">La <strong>Intendencia Departamental de Tacuarembó</strong> y el <strong>Centro Cultural Tacuarembó</strong> lanzaron Pequeños Creadores para que los niños y niñas del departamento aprendan a crear sus propios videojuegos con inteligencia artificial.</p>
+      <p class="launch-sync">Talleres diseñados y facilitados por <a href="/">/sssync</a></p>
+    </div>
+  </div>
+</section>
+
 <!-- STATS -->
 <section style="padding-top:0">
   <div class="wrap">
@@ -402,7 +433,7 @@
   <div class="wrap">
     <h2 class="label">¿De qué se trató?</h2>
     <p class="intro">
-      <strong>Pequeños Creadores</strong> es un taller gratuito donde niños y niñas de Tacuarembó crean videojuegos con apoyo de inteligencia artificial, pensados a partir de problemas reales de su entorno. Combina diseño, pensamiento crítico y uso responsable de la tecnología: el objetivo es pasar de <em>consumir</em> pantallas a <em>crear</em> con ellas.
+      <strong>Pequeños Creadores</strong> es un taller impulsado por la Intendencia Departamental de Tacuarembó y el Centro Cultural Tacuarembó, donde niños y niñas de Tacuarembó crean videojuegos con apoyo de inteligencia artificial, pensados a partir de problemas reales de su entorno. Combina diseño, pensamiento crítico y uso responsable de la tecnología: el objetivo es pasar de <em>consumir</em> pantallas a <em>crear</em> con ellas.
     </p>
     <p class="intro" style="margin-top:14px">
       Durante 2026 participaron <strong>73 niños y niñas</strong>. El taller fueron cuatro encuentros semanales de dos horas, trabajando en equipos de tres.
@@ -448,17 +479,6 @@
         <p>Los talleres incluyeron pausas de movimiento y descansos para la vista (la regla 20/20/20: cada 20 minutos, mirar algo a 20 pies de distancia durante 20 segundos).</p>
         <p>En las actividades con IA no se usaron datos personales ni fotos de caras reales.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- THANKS -->
-<section id="gracias" class="thanks">
-  <div class="wrap">
-    <div class="partners">
-      <a class="partner sync" href="/" aria-label="/sssync">/sssync</a>
-      <img class="partner-logo idt" src="logo-idt.jpg" alt="Intendencia Departamental de Tacuarembó" width="774" height="258" />
-      <img class="partner-logo cct" src="logo-cct.jpg" alt="Centro Cultural Tacuarembó" width="196" height="176" />
     </div>
   </div>
 </section>
