@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pequeños Creadores 2026 · Los juegos | /sssync</title>
+  <meta name="description" content="73 niños y niñas de Tacuarembó crearon sus propios videojuegos con propósito usando inteligencia artificial. Jugá todos los juegos de Pequeños Creadores 2026." />
+  <meta property="og:title" content="Pequeños Creadores 2026 · Los juegos" />
+  <meta property="og:description" content="73 niños y niñas de Tacuarembó crearon sus propios videojuegos con propósito usando inteligencia artificial." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Space+Mono:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FBF7EF;
+      --ink: #1B2430;
+      --ink-soft: #3E4A5A;
+      --coral: #EE6B58;
+      --teal: #2E9C8A;
+      --yellow: #F6C945;
+      --violet: #7C6FD8;
+      --blue: #3F8FD2;
+      --pink: #E2677E;
+
+      --mint-bg: #DFF1E9;
+      --butter-bg: #FBF0C6;
+      --lilac-bg: #E7E4FA;
+      --sky-bg: #DCEBF6;
+      --rose-bg: #FBE0E3;
+
+      --display: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+      --mono: 'Space Mono', ui-monospace, Menlo, monospace;
+      --body: 'Nunito', system-ui, sans-serif;
+      --radius: 18px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--body);
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 17px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    img, svg { display: block; }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; position: relative; }
+
+    /* ── NAV ── */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 32px;
+      position: relative; z-index: 5;
+    }
+    .nav-logo {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-weight: 900; font-size: 26px; text-decoration: none; letter-spacing: -1px;
+    }
+    .nav-links { display: flex; gap: 22px; font-family: var(--mono); font-size: 13px; text-transform: uppercase; }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+    /* ── CORNER STRIPES ── */
+    .stripes { position: absolute; width: 230px; height: 230px; overflow: hidden; pointer-events: none; z-index: 0; }
+    .stripes i { position: absolute; width: 360px; height: 22px; transform-origin: center; }
+    .stripes.tl { top: 0; left: 0; }
+    .stripes.tl i { transform: rotate(-52deg); left: -150px; }
+    .stripes.tl i:nth-child(1) { top: 40px;  background: var(--coral); }
+    .stripes.tl i:nth-child(2) { top: 85px;  background: var(--teal); }
+    .stripes.tl i:nth-child(3) { top: 130px; background: var(--yellow); }
+    .stripes.tr { top: 0; right: 0; }
+    .stripes.tr i { transform: rotate(52deg); right: -150px; }
+    .stripes.tr i:nth-child(1) { top: 40px;  background: var(--yellow); }
+    .stripes.tr i:nth-child(2) { top: 85px;  background: var(--teal); }
+    .stripes.tr i:nth-child(3) { top: 130px; background: var(--coral); }
+
+    /* ── PIXELS ── */
+    .px { position: absolute; width: 16px; height: 16px; z-index: 1; }
+    .px.c { background: var(--coral); } .px.t { background: var(--teal); } .px.y { background: var(--yellow); }
+
+    /* ── HERO ── */
+    .hero { position: relative; text-align: center; padding: 30px 0 80px; }
+    .hero .eyebrow {
+      font-family: var(--mono); font-weight: 700; font-size: 15px; letter-spacing: 1px; text-transform: uppercase;
+    }
+    .hero h1 {
+      font-family: var(--display); font-weight: 800;
+      font-size: clamp(64px, 12vw, 132px);
+      line-height: .86; letter-spacing: -2px;
+      margin: 14px 0 22px;
+    }
+    .hero h1 span { display: block; }
+    .badge {
+      display: inline-block; position: relative;
+      font-family: var(--display); font-weight: 700; font-size: clamp(22px, 3.4vw, 32px);
+      padding: 6px 30px 2px;
+      transform: rotate(-2deg);
+    }
+    .badge::before {
+      content: ""; position: absolute; inset: 4px -6px 0;
+      background: var(--yellow); border-radius: 40px 12px 40px 14px; z-index: -1;
+      transform: skewX(-8deg);
+    }
+    .hero .tagline {
+      font-family: var(--mono); font-weight: 700; font-size: clamp(15px, 2vw, 19px);
+      max-width: 560px; margin: 34px auto 0; line-height: 1.55;
+    }
+    .sparks { position: absolute; width: 70px; height: 70px; }
+    .sparks i { position: absolute; width: 26px; height: 6px; border-radius: 4px; background: var(--yellow); }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 10px; margin-top: 36px;
+      background: var(--ink); color: var(--cream); text-decoration: none;
+      font-family: var(--display); font-weight: 700; font-size: 20px;
+      padding: 12px 26px 9px; border-radius: 999px;
+      box-shadow: 0 5px 0 var(--coral);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--coral); }
+    .hero-cta:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--coral); }
+
+    .rocket { position: absolute; left: 4%; top: 120px; width: 120px; transform: rotate(-8deg); }
+    .star   { position: absolute; right: 6%; top: 150px; width: 76px; }
+    .controller { position: absolute; right: 9%; bottom: 40px; width: 96px; transform: rotate(8deg); }
+    .heart { position: absolute; left: 10%; bottom: 60px; width: 54px; }
+
+    /* ── SECTION LABELS (brush pill) ── */
+    .label {
+      display: inline-block; position: relative; color: #fff;
+      font-family: var(--display); font-weight: 700; font-size: clamp(22px, 3vw, 28px);
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 8px 30px 4px; margin-bottom: 30px;
+      transform: rotate(-1.2deg);
+    }
+    .label::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      border-radius: 30px 10px 34px 12px;
+      background: var(--teal);
+    }
+    .label.coral::before { background: var(--coral); }
+    .label.violet::before { background: var(--violet); }
+    .label.ink::before { background: var(--ink); }
+    section { position: relative; padding: 70px 0; }
+    .intro { font-size: 19px; max-width: 720px; color: var(--ink-soft); }
+
+    /* ── STATS ── */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 10px; }
+    .stat {
+      background: #fff; border: 2.5px solid var(--ink); border-radius: var(--radius);
+      padding: 22px 22px 18px; box-shadow: 5px 5px 0 var(--ink);
+    }
+    .stat b {
+      display: block; font-family: var(--display); font-weight: 800;
+      font-size: 58px; line-height: 1;
+    }
+    .stat span { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .5px; }
+    .stat:nth-child(1) b { color: var(--coral); }
+    .stat:nth-child(2) b { color: var(--teal); }
+    .stat:nth-child(3) b { color: var(--violet); }
+    .stat:nth-child(4) b { color: #C99A10; }
+
+    /* ── GAMES ── */
+    .month-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
+    .month-tabs a {
+      text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 18px;
+      padding: 8px 20px 5px; border-radius: 999px; border: 2.5px solid var(--ink); background: #fff;
+    }
+    .month-tabs a:hover { background: var(--yellow); }
+
+    .month { margin-bottom: 60px; scroll-margin-top: 20px; }
+    .month-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 20px; }
+    .month-head h3 {
+      font-family: var(--display); font-weight: 800; font-size: clamp(34px, 5vw, 46px); line-height: 1;
+    }
+    .month-head p { font-family: var(--mono); font-size: 14px; color: var(--ink-soft); }
+    .month:nth-of-type(1) h3 { color: var(--coral); }
+    .month:nth-of-type(2) h3 { color: var(--teal); }
+    .month:nth-of-type(3) h3 { color: var(--violet); }
+
+    .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .turno {
+      font-family: var(--mono); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 1px;
+      margin: 26px 0 12px; color: var(--ink-soft);
+    }
+    .turno:first-child { margin-top: 0; }
+    .games + .turno { margin-top: 28px; }
+    .game {
+      display: flex; align-items: center; gap: 16px;
+      padding: 14px 16px; border-radius: var(--radius);
+      text-decoration: none; position: relative;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    a.game:hover { transform: translateY(-3px) rotate(-.4deg); box-shadow: 0 8px 0 rgba(27,36,48,.12); }
+    a.game:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .game .tile {
+      flex: 0 0 64px; height: 64px; border-radius: 14px;
+      display: grid; place-items: center;
+      font-family: var(--display); font-weight: 800; font-size: 34px; color: #fff;
+      box-shadow: inset 0 -5px 0 rgba(0,0,0,.14);
+    }
+    .game .name {
+      flex: 1; font-family: var(--mono); font-weight: 700; font-size: 14.5px;
+      text-transform: uppercase; line-height: 1.35; letter-spacing: .3px;
+    }
+    .game .go {
+      flex: 0 0 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+    }
+    .game .go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .game.soon { opacity: .7; }
+    .game.soon .go { background: transparent !important; color: var(--ink-soft); font-family: var(--mono); font-size: 11px; width: auto; flex: 0 0 auto; }
+
+    .c-mint   { background: var(--mint-bg); }   .c-mint .tile, .c-mint .go     { background: var(--teal); }
+    .c-butter { background: var(--butter-bg); } .c-butter .tile, .c-butter .go { background: #E2AE1E; }
+    .c-lilac  { background: var(--lilac-bg); }  .c-lilac .tile, .c-lilac .go   { background: var(--violet); }
+    .c-sky    { background: var(--sky-bg); }    .c-sky .tile, .c-sky .go       { background: var(--blue); }
+    .c-rose   { background: var(--rose-bg); }   .c-rose .tile, .c-rose .go     { background: var(--pink); }
+
+    /* ── MODULES ── */
+    .modules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .module {
+      background: #fff; border-radius: var(--radius); padding: 24px 22px;
+      border-top: 8px solid var(--teal);
+    }
+    .module:nth-child(2) { border-color: var(--coral); }
+    .module:nth-child(3) { border-color: var(--yellow); }
+    .module:nth-child(4) { border-color: var(--violet); }
+    .module .n { font-family: var(--mono); font-size: 13px; color: var(--ink-soft); }
+    .module h4 { font-family: var(--display); font-weight: 800; font-size: 23px; line-height: 1.15; margin: 6px 0 10px; }
+    .module p { font-size: 15.5px; color: var(--ink-soft); }
+
+    .two-col { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; margin-top: 56px; align-items: start; }
+    .checklist { list-style: none; }
+    .checklist li { position: relative; padding-left: 30px; margin-bottom: 14px; font-size: 17.5px; }
+    .checklist li::before {
+      content: ""; position: absolute; left: 0; top: 8px; width: 14px; height: 14px; background: var(--yellow);
+    }
+    .care {
+      background: var(--ink); color: var(--cream); border-radius: var(--radius);
+      padding: 28px 28px 24px; position: relative;
+    }
+    .care h4 { font-family: var(--display); font-weight: 800; font-size: 26px; margin-bottom: 10px; color: var(--yellow); }
+    .care p { font-size: 16px; opacity: .92; margin-bottom: 10px; }
+    .h-sub { font-family: var(--display); font-weight: 800; font-size: 28px; margin-bottom: 16px; }
+
+    /* ── THANKS ── */
+    .thanks { text-align: center; }
+    .thanks p.lead { font-family: var(--mono); font-weight: 700; font-size: 18px; max-width: 640px; margin: 0 auto 34px; }
+    .partners { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 18px 46px; }
+    .partner { font-family: var(--display); font-weight: 800; font-size: 24px; line-height: 1.05; }
+    .partner small { display: block; font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft); }
+    .partner.sync { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 900; font-size: 34px; letter-spacing: -1px; }
+
+    footer {
+      border-top: 2.5px dashed rgba(27,36,48,.25);
+      padding: 26px 32px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      font-family: var(--mono); font-size: 13px; color: var(--ink-soft);
+    }
+    footer a { text-decoration: none; font-weight: 700; color: var(--ink); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .modules { grid-template-columns: repeat(2, 1fr); }
+      .two-col { grid-template-columns: 1fr; gap: 36px; }
+      .rocket { width: 80px; top: 90px; left: 2%; }
+      .star { width: 52px; right: 3%; top: 110px; }
+      .controller, .heart { display: none; }
+      .stripes { width: 140px; height: 140px; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 18px 20px; }
+      .nav-links { display: none; }
+      .wrap { padding: 0 18px; }
+      .modules { grid-template-columns: 1fr; }
+      .games { grid-template-columns: 1fr; }
+      .stat b { font-size: 46px; }
+      .rocket, .star, .px { display: none; }
+      .stripes { width: 80px; height: 80px; }
+      .stripes i { height: 12px; }
+      .stripes.tl i:nth-child(1), .stripes.tr i:nth-child(1) { top: 10px; }
+      .stripes.tl i:nth-child(2), .stripes.tr i:nth-child(2) { top: 34px; }
+      .stripes.tl i:nth-child(3), .stripes.tr i:nth-child(3) { top: 58px; }
+      nav { padding-left: 64px; }
+      .badge { font-size: 19px; padding: 6px 18px 2px; white-space: nowrap; }
+      .hero { padding-top: 40px; }
+      section { padding: 54px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+
+<div class="stripes tl" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="stripes tr" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<nav>
+  <a href="/" class="nav-logo" aria-label="/sssync inicio">/sssync</a>
+  <div class="nav-links">
+    <a href="#juegos">Juegos</a>
+    <a href="#taller">El taller</a>
+    <a href="#gracias">Gracias</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <!-- pixel rocket -->
+  <svg class="rocket" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+    <g fill="#2E9C8A">
+      <rect x="9" y="1" width="3" height="1"/><rect x="8" y="2" width="5" height="1"/><rect x="7" y="3" width="6" height="1"/>
+      <rect x="6" y="4" width="6" height="1"/><rect x="5" y="5" width="6" height="1"/><rect x="4" y="6" width="6" height="1"/>
+      <rect x="4" y="7" width="5" height="1"/><rect x="5" y="8" width="3" height="1"/>
+    </g>
+    <rect x="9" y="4" width="2" height="2" fill="#FBF7EF"/>
+    <g fill="#1E6F62"><rect x="2" y="6" width="2" height="2"/><rect x="3" y="5" width="2" height="1"/><rect x="8" y="10" width="2" height="2"/><rect x="9" y="9" width="1" height="1"/></g>
+    <g fill="#F6C945"><rect x="3" y="9" width="2" height="2"/><rect x="2" y="11" width="2" height="1"/></g>
+    <g fill="#EE6B58"><rect x="4" y="10" width="2" height="2"/><rect x="1" y="12" width="2" height="2"/><rect x="3" y="12" width="1" height="1"/></g>
+  </svg>
+  <!-- pixel star -->
+  <svg class="star" viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true">
+    <g fill="#F6C945">
+      <rect x="5" y="0" width="1" height="11"/><rect x="0" y="5" width="11" height="1"/>
+      <rect x="4" y="2" width="3" height="7"/><rect x="2" y="4" width="7" height="3"/>
+    </g>
+  </svg>
+  <!-- pixel controller -->
+  <svg class="controller" viewBox="0 0 16 10" shape-rendering="crispEdges" aria-hidden="true">
+    <g fill="#7C6FD8"><rect x="2" y="1" width="12" height="7"/><rect x="1" y="2" width="14" height="6"/><rect x="0" y="4" width="4" height="6"/><rect x="12" y="4" width="4" height="6"/></g>
+    <g fill="#FBF7EF"><rect x="3" y="4" width="3" height="1"/><rect x="4" y="3" width="1" height="3"/></g>
+    <rect x="11" y="3" width="1" height="1" fill="#F6C945"/><rect x="12" y="4" width="1" height="1" fill="#EE6B58"/>
+  </svg>
+  <!-- pixel heart -->
+  <svg class="heart" viewBox="0 0 7 6" shape-rendering="crispEdges" aria-hidden="true">
+    <g fill="#EE6B58"><rect x="1" y="0" width="2" height="1"/><rect x="4" y="0" width="2" height="1"/><rect x="0" y="1" width="7" height="2"/><rect x="1" y="3" width="5" height="1"/><rect x="2" y="4" width="3" height="1"/><rect x="3" y="5" width="1" height="1"/></g>
+  </svg>
+  <span class="px t" style="left:7%;top:330px" aria-hidden="true"></span>
+  <span class="px y" style="left:10%;top:300px" aria-hidden="true"></span>
+  <span class="px c" style="right:12%;top:260px" aria-hidden="true"></span>
+  <span class="px t" style="right:8%;top:290px" aria-hidden="true"></span>
+
+  <div class="wrap">
+    <p class="eyebrow">Tacuarembó · Edición 2026</p>
+    <h1><span>Pequeños</span><span>Creadores</span></h1>
+    <div class="badge">Septiembre – Noviembre 2026</div>
+    <p class="tagline">niños y niñas que crearon su propio videojuego con propósito usando inteligencia artificial</p>
+    <a class="hero-cta" href="#juegos">¡A jugar!
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </a>
+  </div>
+</header>
+
+<!-- STATS -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>73</b><span>niños y niñas creadores</span></div>
+      <div class="stat"><b>3</b><span>ediciones del taller</span></div>
+      <div class="stat"><b id="stat-games">–</b><span>videojuegos creados</span></div>
+      <div class="stat"><b>4</b><span>encuentros por edición</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- GAMES -->
+<section id="juegos">
+  <div class="wrap">
+    <h2 class="label coral">Los juegos creados</h2>
+    <p class="intro">Cada equipo eligió un problema de su entorno y lo convirtió en un videojuego. Tocá cualquiera para jugarlo.</p>
+    <div style="height:26px"></div>
+    <div class="month-tabs" id="month-tabs"></div>
+    <div id="months"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="taller">
+  <div class="wrap">
+    <h2 class="label">¿De qué se trató?</h2>
+    <p class="intro">
+      <strong>Pequeños Creadores</strong> es un taller gratuito donde niños y niñas de Tacuarembó crean videojuegos con apoyo de inteligencia artificial, pensados a partir de problemas reales de su entorno. Combina diseño, pensamiento crítico y uso responsable de la tecnología: el objetivo es pasar de <em>consumir</em> pantallas a <em>crear</em> con ellas.
+    </p>
+    <p class="intro" style="margin-top:14px">
+      Entre septiembre y noviembre de 2026 se realizaron tres ediciones, con <strong>19</strong>, <strong>28</strong> y <strong>26</strong> participantes. Cada edición fueron cuatro encuentros semanales de dos horas, trabajando en equipos de tres.
+    </p>
+
+    <div style="height:40px"></div>
+    <div class="modules">
+      <div class="module">
+        <div class="n">Encuentro 01</div>
+        <h4>Comprender la IA</h4>
+        <p>Cómo aprende una IA a partir de ejemplos, dónde se equivoca y por qué hay que revisar lo que responde.</p>
+      </div>
+      <div class="module">
+        <div class="n">Encuentro 02</div>
+        <h4>Diseñar mundos y personajes</h4>
+        <p>Convertir un problema cercano en una idea de juego, con bocetos y recursos visuales.</p>
+      </div>
+      <div class="module">
+        <div class="n">Encuentro 03</div>
+        <h4>Construir y probar</h4>
+        <p>Definir reglas, misiones e historia, y armar un primer prototipo jugable.</p>
+      </div>
+      <div class="module">
+        <div class="n">Encuentro 04</div>
+        <h4>Presentar y reflexionar</h4>
+        <p>Mostrar el juego al público, recibir comentarios y pensar cómo usar la tecnología con responsabilidad.</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3 class="h-sub">Lo que aprendieron</h3>
+        <ul class="checklist">
+          <li>Diseñar y programar su propio videojuego.</li>
+          <li>Usar herramientas de inteligencia artificial de forma creativa y consciente.</li>
+          <li>Trabajar en equipo, con roles de diseño, narrativa, programación y presentación.</li>
+          <li>Presentar sus proyectos en público y comunicar sus ideas.</li>
+          <li>Llevar lo aprendido a sus escuelas: muchos compartieron sus juegos con sus compañeros de clase.</li>
+        </ul>
+      </div>
+      <div class="care">
+        <h4>Tecnología con cuidado</h4>
+        <p>Los talleres incluyeron pausas de movimiento y descansos para la vista (la regla 20/20/20: cada 20 minutos, mirar algo a 20 pies de distancia durante 20 segundos).</p>
+        <p>En las actividades con IA no se usaron datos personales ni fotos de caras reales.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THANKS -->
+<section id="gracias" class="thanks">
+  <div class="wrap">
+    <h2 class="label violet">¡Gracias!</h2>
+    <p class="lead">a todos los creadores, sus familias, los educadores y voluntarios que hicieron posible esta edición.</p>
+    <div class="partners">
+      <div class="partner sync">/sssync</div>
+      <div class="partner"><small>Intendencia Departamental de</small>Tacuarembó</div>
+      <div class="partner"><small>Centro Cultural</small>Tacuarembó</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Pequeños Creadores · Tacuarembó, Uruguay · 2026</span>
+  <a href="/">sssync.co</a>
+</footer>
+
+<script>
+  /* ── Juegos por mes ──
+     Para agregar o corregir un juego, editá esta lista.
+     url: link al juego (dejar null si todavía no está publicado). */
+  const MONTHS = [
+    {
+      id: "septiembre", name: "Septiembre", participants: 19,
+      games: [
+        { title: "Salvaestain: El alcalde constructor", url: "https://salvaestain.vercel.app" },
+        { title: "Guardianes de Iporá", url: "https://guardianesipora.vercel.app" },
+        { title: "Chefs de comida saludable", url: "https://chefssaludable.vercel.app" },
+        { title: "Cónclave", url: "https://conclave-blue.vercel.app" },
+        { title: "Salvando a Uruguay", url: "https://salvandouruguay.vercel.app" },
+      ],
+    },
+    {
+      id: "octubre", name: "Octubre", participants: 28,
+      games: [
+        { turno: "Turno tarde", title: "Estadio Limpio", url: "https://estadiolimpio.vercel.app" },
+        { turno: "Turno tarde", title: "Juan Turbo: Un mundo a mi manera", url: "https://juanturbo.vercel.app" },
+        { turno: "Turno tarde", title: "Pedro Manuel: Misión Océano Limpio", url: "https://oceanolimpio.vercel.app" },
+        { turno: "Turno tarde", title: "Fast Alan: Delivery Nocturno", url: "https://fastalan.vercel.app" },
+        { turno: "Turno tarde", title: "Máximo, guardián del agua", url: "https://maximo-kappa.vercel.app" },
+        { turno: "Turno mañana", title: "Jack: Salvá la Isla", url: "https://salvaisla.vercel.app" },
+        { turno: "Turno mañana", title: "Tinca: Guardián de las tres islas", url: "https://tinca-sandy.vercel.app" },
+        { turno: "Turno mañana", title: "Merci Jane: Operación Río Limpio", url: "https://riolimpio.vercel.app" },
+        { turno: "Turno mañana", title: "Leo Racing: Triple Circuito", url: "https://leoracing.vercel.app" },
+      ],
+    },
+    {
+      id: "noviembre", name: "Noviembre", participants: 26,
+      games: [
+        { title: "Enrique: Guardián de la Tierra", url: "https://guardian-de-la-tierra.vercel.app/" },
+        { title: "Pepito y Pepita: Guardianes del Juego Limpio", url: "https://guardianes-del-juego-limpio.vercel.app/" },
+        { title: "Facundo: Guardián del Río", url: "https://guardian-del-rio.vercel.app/" },
+        { title: "Flor: Palabras Limpias", url: "https://palabras-limpias.vercel.app" },
+        { title: "Eco-Héroes de Uruguay", url: "https://eco-heroes-xi.vercel.app" },
+        { title: "Mister Nickles: La Gran Limpieza", url: "https://mister-nickles.vercel.app" },
+        { title: "Super Arbi: Fútbol Sin Violencia", url: "https://super-arbi.vercel.app" },
+        { title: "Zidapep: Todos Juegan", url: "https://zidapep.vercel.app" },
+      ],
+    },
+  ];
+
+  const COLORS = ["c-mint", "c-butter", "c-lilac", "c-sky", "c-rose"];
+  const arrow = '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+  const esc = s => s.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const initial = t => (t.match(/[A-Za-zÁÉÍÓÚÑáéíóúñ0-9]/) || ["★"])[0].toUpperCase();
+
+  const tabs = document.getElementById("month-tabs");
+  const root = document.getElementById("months");
+  let total = 0, colorIdx = 0;
+
+  MONTHS.forEach(m => {
+    total += m.games.length;
+    tabs.insertAdjacentHTML("beforeend", `<a href="#${m.id}">${m.name}</a>`);
+
+    const card = g => {
+      const c = COLORS[colorIdx++ % COLORS.length];
+      const inner = `<span class="tile" aria-hidden="true">${initial(g.title)}</span>
+                     <span class="name">${esc(g.title)}</span>`;
+      return g.url
+        ? `<a class="game ${c}" href="${esc(g.url)}" target="_blank" rel="noopener">${inner}<span class="go" aria-hidden="true">${arrow}</span></a>`
+        : `<div class="game ${c} soon">${inner}<span class="go">pronto</span></div>`;
+    };
+    // Agrupa por turno si los juegos lo indican, manteniendo el orden de la lista.
+    const groups = [];
+    m.games.forEach(g => {
+      const key = g.turno || "";
+      let grp = groups.find(x => x.key === key);
+      if (!grp) groups.push(grp = { key, games: [] });
+      grp.games.push(g);
+    });
+    const cards = m.games.length
+      ? groups.map(grp =>
+          (grp.key ? `<p class="turno">${esc(grp.key)} · ${grp.games.length} juegos</p>` : "") +
+          `<div class="games">${grp.games.map(card).join("")}</div>`
+        ).join("")
+      : `<p class="intro" style="font-family:var(--mono);font-size:14px">Los juegos de esta edición se publican pronto.</p>`;
+
+    root.insertAdjacentHTML("beforeend", `
+      <div class="month" id="${m.id}">
+        <div class="month-head">
+          <h3>${m.name}</h3>
+          <p>${m.participants} creadores · ${m.games.length} ${m.games.length === 1 ? "juego" : "juegos"}</p>
+        </div>
+        ${cards}
+      </div>`);
+  });
+
+  document.getElementById("stat-games").textContent = total || "–";
+</script>
+</body>
+</html>
