@@ -195,6 +195,10 @@
 
     .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
     .game[hidden] { display: none; }
+    .game .tile.has-img { background: #fff !important; box-shadow: inset 0 0 0 3px rgba(255,255,255,.9), 0 3px 0 rgba(27,36,48,.12); }
+    .game .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .game .tile.pixel { background: #2A2238 !important; }
+    .game .tile.pixel img { object-fit: contain; image-rendering: pixelated; padding: 10px; }
     .game .txt { flex: 1; display: flex; flex-direction: column; gap: 4px; }
     .game .why { font-size: 14.5px; line-height: 1.35; color: var(--ink-soft); }
     .game {
@@ -206,7 +210,7 @@
     a.game:hover { transform: translateY(-3px) rotate(-.4deg); box-shadow: 0 8px 0 rgba(27,36,48,.12); }
     a.game:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     .game .tile {
-      flex: 0 0 64px; height: 64px; border-radius: 14px;
+      flex: 0 0 76px; height: 76px; border-radius: 16px; overflow: hidden;
       display: grid; place-items: center;
       font-family: var(--display); font-weight: 800; font-size: 34px; color: #fff;
       box-shadow: inset 0 -5px 0 rgba(0,0,0,.14);
@@ -480,34 +484,34 @@
 
   const GAMES = [
     // Cuidar el ambiente
-    { theme: "ambiente", title: "Guardianes de Iporá", why: "La contaminación del Balneario Iporá: limpiar el bosque y sanar a los animales.", url: "https://guardianesipora.vercel.app" },
-    { theme: "ambiente", title: "Facundo: Guardián del Río", why: "Limpiar el Río Tacuarembó.", url: "https://guardian-del-rio.vercel.app/" },
-    { theme: "ambiente", title: "Merci Jane: Operación Río Limpio", why: "Un río abandonado que se volvió basurero.", url: "https://riolimpio.vercel.app" },
-    { theme: "ambiente", title: "Máximo, guardián del agua", why: "La basura que se tira al tajamar, al río y al océano.", url: "https://maximo-kappa.vercel.app" },
-    { theme: "ambiente", title: "Mister Nickles: La Gran Limpieza", why: "Limpiar el río antes de que se contamine el aire.", url: "https://mister-nickles.vercel.app" },
-    { theme: "ambiente", title: "Pedro Manuel: Misión Océano Limpio", why: "La basura en el mar, resuelta con ingenio e inventos.", url: "https://oceanolimpio.vercel.app" },
-    { theme: "ambiente", title: "Jack: Salvá la Isla", why: "Playas con basura e incendios forestales.", url: "https://salvaisla.vercel.app" },
-    { theme: "ambiente", title: "Tinca: Guardián de las tres islas", why: "La tala, el calor y la falta de agua: plantar y restaurar el bosque.", url: "https://tinca-sandy.vercel.app" },
-    { theme: "ambiente", title: "Salvando a Uruguay", why: "La contaminación en Tacuarembó, Montevideo, Paysandú y Maldonado.", url: "https://salvandouruguay.vercel.app" },
-    { theme: "ambiente", title: "Eco-Héroes de Uruguay", why: "La basura en los lugares más queridos del país.", url: "https://eco-heroes-xi.vercel.app" },
-    { theme: "ambiente", title: "Estadio Limpio", why: "La basura que queda en la cancha después del partido.", url: "https://estadiolimpio.vercel.app" },
-    { theme: "ambiente", title: "Enrique: Guardián de la Tierra", why: "La contaminación del planeta.", url: "https://guardian-de-la-tierra.vercel.app/" },
+    { theme: "ambiente", title: "Guardianes de Iporá", img: "guardianes-ipora.jpg", pos: "78% 55%", why: "La contaminación del Balneario Iporá: limpiar el bosque y sanar a los animales.", url: "https://guardianesipora.vercel.app" },
+    { theme: "ambiente", title: "Facundo: Guardián del Río", img: "facundo.jpg", pos: "45% 55%", why: "Limpiar el Río Tacuarembó.", url: "https://guardian-del-rio.vercel.app/" },
+    { theme: "ambiente", title: "Merci Jane: Operación Río Limpio", img: "merci-jane.jpg", pos: "40% 35%", why: "Un río abandonado que se volvió basurero.", url: "https://riolimpio.vercel.app" },
+    { theme: "ambiente", title: "Máximo, guardián del agua", img: "maximo.jpg", pos: "68% 45%", why: "La basura que se tira al tajamar, al río y al océano.", url: "https://maximo-kappa.vercel.app" },
+    { theme: "ambiente", title: "Mister Nickles: La Gran Limpieza", img: "mister-nickles.jpg", pos: "50% 45%", why: "Limpiar el río antes de que se contamine el aire.", url: "https://mister-nickles.vercel.app" },
+    { theme: "ambiente", title: "Pedro Manuel: Misión Océano Limpio", img: "pedro-manuel.png", pos: "50% 12%", why: "La basura en el mar, resuelta con ingenio e inventos.", url: "https://oceanolimpio.vercel.app" },
+    { theme: "ambiente", title: "Jack: Salvá la Isla", img: "jack.jpg", pos: "50% 25%", why: "Playas con basura e incendios forestales.", url: "https://salvaisla.vercel.app" },
+    { theme: "ambiente", title: "Tinca: Guardián de las tres islas", img: "tinca.jpg", pos: "45% 45%", why: "La tala, el calor y la falta de agua: plantar y restaurar el bosque.", url: "https://tinca-sandy.vercel.app" },
+    { theme: "ambiente", title: "Salvando a Uruguay", img: "salvando-uruguay.jpg", pos: "64% 72%", why: "La contaminación en Tacuarembó, Montevideo, Paysandú y Maldonado.", url: "https://salvandouruguay.vercel.app" },
+    { theme: "ambiente", title: "Eco-Héroes de Uruguay", img: "eco-heroes.jpg", pos: "28% 40%", why: "La basura en los lugares más queridos del país.", url: "https://eco-heroes-xi.vercel.app" },
+    { theme: "ambiente", title: "Estadio Limpio", img: "estadio-limpio.png", pos: "50% 10%", why: "La basura que queda en la cancha después del partido.", url: "https://estadiolimpio.vercel.app" },
+    { theme: "ambiente", title: "Enrique: Guardián de la Tierra", img: "enrique.jpg", pos: "48% 35%", why: "La contaminación del planeta.", url: "https://guardian-de-la-tierra.vercel.app/" },
     // Convivencia y juego limpio
-    { theme: "convivencia", title: "Pepito y Pepita: Guardianes del Juego Limpio", why: "El bullying en el fútbol.", url: "https://guardianes-del-juego-limpio.vercel.app/" },
-    { theme: "convivencia", title: "Super Arbi: Fútbol Sin Violencia", why: "La violencia en el fútbol, en el Estadio Goyenola.", url: "https://super-arbi.vercel.app" },
-    { theme: "convivencia", title: "Flor: Palabras Limpias", why: "Superar obstáculos sin decir malas palabras.", url: "https://palabras-limpias.vercel.app" },
+    { theme: "convivencia", title: "Pepito y Pepita: Guardianes del Juego Limpio", img: "pepito-pepita.jpg", pos: "10% 40%", why: "El bullying en el fútbol.", url: "https://guardianes-del-juego-limpio.vercel.app/" },
+    { theme: "convivencia", title: "Super Arbi: Fútbol Sin Violencia", img: "super-arbi.jpg", pos: "50% 35%", why: "La violencia en el fútbol, en el Estadio Goyenola.", url: "https://super-arbi.vercel.app" },
+    { theme: "convivencia", title: "Flor: Palabras Limpias", img: "flor.jpg", pos: "50% 35%", why: "Superar obstáculos sin decir malas palabras.", url: "https://palabras-limpias.vercel.app" },
     // Inclusión
-    { theme: "inclusion", title: "Juan Turbo: Un mundo a mi manera", why: "La accesibilidad: rampas para que Juan llegue a su casa y su escuela en silla de ruedas.", url: "https://juanturbo.vercel.app" },
-    { theme: "inclusion", title: "Zidapep: Todos Juegan", why: "Que nadie se quede en el banco: todos tienen un talento.", url: "https://zidapep.vercel.app" },
+    { theme: "inclusion", title: "Juan Turbo: Un mundo a mi manera", img: "juan-turbo.jpg", pos: "42% 50%", why: "La accesibilidad: rampas para que Juan llegue a su casa y su escuela en silla de ruedas.", url: "https://juanturbo.vercel.app" },
+    { theme: "inclusion", title: "Zidapep: Todos Juegan", img: "zidapep.jpg", pos: "50% 45%", why: "Que nadie se quede en el banco: todos tienen un talento.", url: "https://zidapep.vercel.app" },
     // Barrio y ciudad
-    { theme: "comunidad", title: "Salvaestain: El alcalde constructor", why: "Proteger al pueblo de los desastres naturales.", url: "https://salvaestain.vercel.app" },
-    { theme: "comunidad", title: "Fast Alan: Delivery Nocturno", why: "Calles oscuras, cortadas y con basura en el barrio.", url: "https://fastalan.vercel.app" },
+    { theme: "comunidad", title: "Salvaestain: El alcalde constructor", img: "salvaestain.jpg", pos: "50% 14%", why: "Proteger al pueblo de los desastres naturales.", url: "https://salvaestain.vercel.app" },
+    { theme: "comunidad", title: "Fast Alan: Delivery Nocturno", img: "fast-alan.jpg", pos: "52% 55%", why: "Calles oscuras, cortadas y con basura en el barrio.", url: "https://fastalan.vercel.app" },
     // Comer sano
-    { theme: "salud", title: "Chefs de comida saludable", why: "Comida saludable para los niños de la escuela.", url: "https://chefssaludable.vercel.app" },
+    { theme: "salud", title: "Chefs de comida saludable", img: "chefs.jpg", pos: "45% 25%", why: "Comida saludable para los niños de la escuela.", url: "https://chefssaludable.vercel.app" },
     // Pensamiento crítico
-    { theme: "critico", title: "Cónclave", why: "Un misterio lleno de secretos para practicar el pensamiento crítico: no creer todo lo que te dicen.", url: "https://conclave-blue.vercel.app" },
+    { theme: "critico", title: "Cónclave", img: "conclave.png", pos: "pixel", why: "Un misterio lleno de secretos para practicar el pensamiento crítico: no creer todo lo que te dicen.", url: "https://conclave-blue.vercel.app" },
     // Otros juegos
-    { theme: null, title: "Leo Racing: Triple Circuito", why: "Un juego de carreras.", url: "https://leoracing.vercel.app" },
+    { theme: null, title: "Leo Racing: Triple Circuito", img: "leo-racing.jpg", pos: "50% 35%", why: "Un juego de carreras.", url: "https://leoracing.vercel.app" },
   ];
 
   const COLOR = { ambiente: "c-mint", convivencia: "c-rose", inclusion: "c-lilac", comunidad: "c-sky", salud: "c-butter", critico: "c-coral" };
@@ -531,7 +535,12 @@
   let other = 0;
   gamesEl.innerHTML = GAMES.map(g => {
     const c = COLOR[g.theme] || OTHER[other++ % OTHER.length];
-    const inner = `<span class="tile" aria-hidden="true">${initial(g.title)}</span>
+    const tile = !g.img
+      ? `<span class="tile" aria-hidden="true">${initial(g.title)}</span>`
+      : g.pos === "pixel"
+        ? `<span class="tile has-img pixel" aria-hidden="true"><img src="juegos/${esc(g.img)}" alt="" loading="lazy" /></span>`
+        : `<span class="tile has-img" aria-hidden="true"><img src="juegos/${esc(g.img)}" alt="" loading="lazy" style="object-position:${esc(g.pos)}" /></span>`;
+    const inner = `${tile}
       <span class="txt"><span class="name">${esc(g.title)}</span><span class="why">${esc(g.why)}</span></span>`;
     return g.url
       ? `<a class="game ${c}" data-theme="${g.theme || ""}" href="${esc(g.url)}" target="_blank" rel="noopener">${inner}<span class="go" aria-hidden="true">${arrow}</span></a>`
