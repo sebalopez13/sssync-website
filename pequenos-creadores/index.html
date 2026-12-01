@@ -29,6 +29,7 @@
       --lilac-bg: #E7E4FA;
       --sky-bg: #DCEBF6;
       --rose-bg: #FBE0E3;
+      --coral-bg: #FDE6DF;
 
       --display: 'Baloo 2', 'Nunito', system-ui, sans-serif;
       --mono: 'Space Mono', ui-monospace, Menlo, monospace;
@@ -164,7 +165,7 @@
 
     /* ── GAMES ── */
     /* temas / problemáticas */
-    .themes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: 34px 0 40px; }
+    .themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 34px 0 40px; }
     .theme {
       all: unset; box-sizing: border-box; cursor: pointer;
       background: #fff; border: 2.5px solid var(--ink); border-radius: var(--radius);
@@ -182,6 +183,7 @@
     .theme.th-inclusion .count { color: var(--violet); }  .theme.th-inclusion[aria-pressed="true"] { background: var(--lilac-bg); }
     .theme.th-comunidad .count { color: var(--blue); }    .theme.th-comunidad[aria-pressed="true"] { background: var(--sky-bg); }
     .theme.th-salud .count { color: #C99A10; }            .theme.th-salud[aria-pressed="true"] { background: var(--butter-bg); }
+    .theme.th-critico .count { color: var(--coral); }     .theme.th-critico[aria-pressed="true"] { background: var(--coral-bg); }
 
     .games-bar { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 18px; }
     .games-bar h3 { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 4.4vw, 40px); line-height: 1; }
@@ -225,6 +227,7 @@
     .c-lilac  { background: var(--lilac-bg); }  .c-lilac .tile, .c-lilac .go   { background: var(--violet); }
     .c-sky    { background: var(--sky-bg); }    .c-sky .tile, .c-sky .go       { background: var(--blue); }
     .c-rose   { background: var(--rose-bg); }   .c-rose .tile, .c-rose .go     { background: var(--pink); }
+    .c-coral  { background: var(--coral-bg); }  .c-coral .tile, .c-coral .go   { background: var(--coral); }
 
     /* ── MODULES ── */
     .modules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
@@ -475,6 +478,7 @@
     { id: "inclusion",   title: "Inclusión",                desc: "Un mundo accesible donde todos juegan." },
     { id: "comunidad",   title: "Barrio y ciudad",          desc: "Proteger el pueblo y moverse seguro." },
     { id: "salud",       title: "Comer sano",               desc: "Alimentación saludable en la escuela." },
+    { id: "critico",     title: "Pensamiento crítico",      desc: "Investigar, dudar y descubrir la verdad." },
   ];
 
   const GAMES = [
@@ -503,12 +507,13 @@
     { theme: "comunidad", title: "Fast Alan: Delivery Nocturno", why: "Calles oscuras, cortadas y con basura en el barrio.", url: "https://fastalan.vercel.app" },
     // Comer sano
     { theme: "salud", title: "Chefs de comida saludable", why: "Comida saludable para los niños de la escuela.", url: "https://chefssaludable.vercel.app" },
+    // Pensamiento crítico
+    { theme: "critico", title: "Cónclave", why: "Un misterio lleno de secretos para practicar el pensamiento crítico: no creer todo lo que te dicen.", url: "https://conclave-blue.vercel.app" },
     // Otros juegos
-    { theme: null, title: "Cónclave", why: "Un juego de misterio y secretos.", url: "https://conclave-blue.vercel.app" },
     { theme: null, title: "Leo Racing: Triple Circuito", why: "Un juego de carreras.", url: "https://leoracing.vercel.app" },
   ];
 
-  const COLOR = { ambiente: "c-mint", convivencia: "c-rose", inclusion: "c-lilac", comunidad: "c-sky", salud: "c-butter" };
+  const COLOR = { ambiente: "c-mint", convivencia: "c-rose", inclusion: "c-lilac", comunidad: "c-sky", salud: "c-butter", critico: "c-coral" };
   const OTHER = ["c-butter", "c-sky"];
   const arrow = '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
