@@ -258,11 +258,11 @@
 
     /* ── THANKS ── */
     .thanks { text-align: center; }
-    .thanks p.lead { font-family: var(--mono); font-weight: 700; font-size: 18px; max-width: 640px; margin: 0 auto 34px; }
-    .partners { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 18px 46px; }
-    .partner { font-family: var(--display); font-weight: 800; font-size: 24px; line-height: 1.05; }
-    .partner small { display: block; font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft); }
-    .partner.sync { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 900; font-size: 34px; letter-spacing: -1px; }
+    .partners { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 28px 64px; }
+    .partner-logo { height: auto; mix-blend-mode: multiply; }
+    .partner-logo.idt { width: 240px; }
+    .partner-logo.cct { width: 130px; }
+    a.partner.sync { text-decoration: none; color: var(--ink); font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 900; font-size: 34px; letter-spacing: -1px; }
 
     footer {
       border-top: 2.5px dashed rgba(27,36,48,.25);
@@ -316,7 +316,6 @@
   <div class="nav-links">
     <a href="#juegos">Juegos</a>
     <a href="#taller">El taller</a>
-    <a href="#gracias">Gracias</a>
   </div>
 </nav>
 
@@ -452,12 +451,10 @@
 <!-- THANKS -->
 <section id="gracias" class="thanks">
   <div class="wrap">
-    <h2 class="label violet">¡Gracias!</h2>
-    <p class="lead">a todos los creadores, sus familias, los educadores y voluntarios que hicieron posible esta edición.</p>
     <div class="partners">
-      <div class="partner sync">/sssync</div>
-      <div class="partner"><small>Intendencia Departamental de</small>Tacuarembó</div>
-      <div class="partner"><small>Centro Cultural</small>Tacuarembó</div>
+      <a class="partner sync" href="/" aria-label="/sssync">/sssync</a>
+      <img class="partner-logo idt" src="logo-idt.jpg" alt="Intendencia Departamental de Tacuarembó" width="774" height="258" />
+      <img class="partner-logo cct" src="logo-cct.jpg" alt="Centro Cultural Tacuarembó" width="196" height="176" />
     </div>
   </div>
 </section>
