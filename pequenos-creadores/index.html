@@ -163,30 +163,38 @@
     .stat:nth-child(4) b { color: #C99A10; }
 
     /* ── GAMES ── */
-    .month-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
-    .month-tabs a {
-      text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 18px;
-      padding: 8px 20px 5px; border-radius: 999px; border: 2.5px solid var(--ink); background: #fff;
+    /* temas / problemáticas */
+    .themes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: 34px 0 40px; }
+    .theme {
+      all: unset; box-sizing: border-box; cursor: pointer;
+      background: #fff; border: 2.5px solid var(--ink); border-radius: var(--radius);
+      padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 6px;
+      transition: transform .15s, box-shadow .15s, background .15s;
     }
-    .month-tabs a:hover { background: var(--yellow); }
+    .theme:hover { transform: translateY(-2px); box-shadow: 4px 4px 0 var(--ink); }
+    .theme:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+    .theme[aria-pressed="true"] { box-shadow: 4px 4px 0 var(--ink); }
+    .theme .count { font-family: var(--display); font-weight: 800; font-size: 40px; line-height: 1; }
+    .theme .t { font-family: var(--display); font-weight: 700; font-size: 19px; line-height: 1.15; }
+    .theme .d { font-size: 14px; color: var(--ink-soft); line-height: 1.4; }
+    .theme.th-ambiente .count { color: var(--teal); }     .theme.th-ambiente[aria-pressed="true"] { background: var(--mint-bg); }
+    .theme.th-convivencia .count { color: var(--pink); }  .theme.th-convivencia[aria-pressed="true"] { background: var(--rose-bg); }
+    .theme.th-inclusion .count { color: var(--violet); }  .theme.th-inclusion[aria-pressed="true"] { background: var(--lilac-bg); }
+    .theme.th-comunidad .count { color: var(--blue); }    .theme.th-comunidad[aria-pressed="true"] { background: var(--sky-bg); }
+    .theme.th-salud .count { color: #C99A10; }            .theme.th-salud[aria-pressed="true"] { background: var(--butter-bg); }
 
-    .month { margin-bottom: 60px; scroll-margin-top: 20px; }
-    .month-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 20px; }
-    .month-head h3 {
-      font-family: var(--display); font-weight: 800; font-size: clamp(34px, 5vw, 46px); line-height: 1;
+    .games-bar { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 18px; }
+    .games-bar h3 { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 4.4vw, 40px); line-height: 1; }
+    .show-all {
+      all: unset; cursor: pointer; font-family: var(--mono); font-weight: 700; font-size: 13px; text-transform: uppercase;
+      border-bottom: 2px solid var(--coral);
     }
-    .month-head p { font-family: var(--mono); font-size: 14px; color: var(--ink-soft); }
-    .month:nth-of-type(1) h3 { color: var(--coral); }
-    .month:nth-of-type(2) h3 { color: var(--teal); }
-    .month:nth-of-type(3) h3 { color: var(--violet); }
+    .show-all[hidden] { display: none; }
 
-    .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-    .turno {
-      font-family: var(--mono); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 1px;
-      margin: 26px 0 12px; color: var(--ink-soft);
-    }
-    .turno:first-child { margin-top: 0; }
-    .games + .turno { margin-top: 28px; }
+    .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+    .game[hidden] { display: none; }
+    .game .txt { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .game .why { font-size: 14.5px; line-height: 1.35; color: var(--ink-soft); }
     .game {
       display: flex; align-items: center; gap: 16px;
       padding: 14px 16px; border-radius: var(--radius);
@@ -202,7 +210,7 @@
       box-shadow: inset 0 -5px 0 rgba(0,0,0,.14);
     }
     .game .name {
-      flex: 1; font-family: var(--mono); font-weight: 700; font-size: 14.5px;
+      font-family: var(--mono); font-weight: 700; font-size: 14.5px;
       text-transform: uppercase; line-height: 1.35; letter-spacing: .3px;
     }
     .game .go {
@@ -263,6 +271,7 @@
     /* ── RESPONSIVE ── */
     @media (max-width: 960px) {
       .stats { grid-template-columns: repeat(2, 1fr); }
+      .themes { grid-template-columns: repeat(2, 1fr); }
       .modules { grid-template-columns: repeat(2, 1fr); }
       .two-col { grid-template-columns: 1fr; gap: 36px; }
       .rocket { width: 80px; top: 90px; left: 2%; }
@@ -276,6 +285,9 @@
       .wrap { padding: 0 18px; }
       .modules { grid-template-columns: 1fr; }
       .games { grid-template-columns: 1fr; }
+      .theme { padding: 13px 13px 11px; }
+      .theme .count { font-size: 32px; }
+      .theme .d { display: none; }
       .stat b { font-size: 46px; }
       .rocket, .star, .px { display: none; }
       .stripes { width: 80px; height: 80px; }
@@ -342,10 +354,10 @@
   <span class="px t" style="right:8%;top:290px" aria-hidden="true"></span>
 
   <div class="wrap">
-    <p class="eyebrow">Tacuarembó · Edición 2026</p>
+    <p class="eyebrow">Tacuarembó · Uruguay</p>
     <h1><span>Pequeños</span><span>Creadores</span></h1>
-    <div class="badge">Septiembre – Noviembre 2026</div>
-    <p class="tagline">niños y niñas que crearon su propio videojuego con propósito usando inteligencia artificial</p>
+    <div class="badge">Edición 2026</div>
+    <p class="tagline">niños y niñas que eligieron un problema real de su entorno y crearon un videojuego para cambiarlo, usando inteligencia artificial</p>
     <a class="hero-cta" href="#juegos">¡A jugar!
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
     </a>
@@ -357,9 +369,9 @@
   <div class="wrap">
     <div class="stats">
       <div class="stat"><b>73</b><span>niños y niñas creadores</span></div>
-      <div class="stat"><b>3</b><span>ediciones del taller</span></div>
-      <div class="stat"><b id="stat-games">–</b><span>videojuegos creados</span></div>
-      <div class="stat"><b>4</b><span>encuentros por edición</span></div>
+      <div class="stat"><b id="stat-games">–</b><span>videojuegos con propósito</span></div>
+      <div class="stat"><b id="stat-themes">–</b><span>grandes temas elegidos</span></div>
+      <div class="stat"><b>4</b><span>encuentros de taller</span></div>
     </div>
   </div>
 </section>
@@ -367,11 +379,15 @@
 <!-- GAMES -->
 <section id="juegos">
   <div class="wrap">
-    <h2 class="label coral">Los juegos creados</h2>
-    <p class="intro">Cada equipo eligió un problema de su entorno y lo convirtió en un videojuego. Tocá cualquiera para jugarlo.</p>
-    <div style="height:26px"></div>
-    <div class="month-tabs" id="month-tabs"></div>
-    <div id="months"></div>
+    <h2 class="label coral">Juegos con propósito</h2>
+    <p class="intro">No se trataba solo de hacer un videojuego: cada equipo eligió <strong>un problema real que le importa</strong> (el río sucio, el bullying en la cancha, una escuela sin rampas) y diseñó un juego para invitar a cambiarlo. Estos son los temas que eligieron los niños y niñas. Tocá uno para ver sus juegos.</p>
+    <div class="themes" id="themes"></div>
+
+    <div class="games-bar">
+      <h3 id="games-title">Los 22 juegos</h3>
+      <button class="show-all" id="show-all" hidden>Ver todos los juegos</button>
+    </div>
+    <div class="games" id="games"></div>
   </div>
 </section>
 
@@ -383,7 +399,7 @@
       <strong>Pequeños Creadores</strong> es un taller gratuito donde niños y niñas de Tacuarembó crean videojuegos con apoyo de inteligencia artificial, pensados a partir de problemas reales de su entorno. Combina diseño, pensamiento crítico y uso responsable de la tecnología: el objetivo es pasar de <em>consumir</em> pantallas a <em>crear</em> con ellas.
     </p>
     <p class="intro" style="margin-top:14px">
-      Entre septiembre y noviembre de 2026 se realizaron tres ediciones, con <strong>19</strong>, <strong>28</strong> y <strong>26</strong> participantes. Cada edición fueron cuatro encuentros semanales de dos horas, trabajando en equipos de tres.
+      Durante 2026 participaron <strong>73 niños y niñas</strong>. El taller fueron cuatro encuentros semanales de dos horas, trabajando en equipos de tres.
     </p>
 
     <div style="height:40px"></div>
@@ -449,96 +465,97 @@
 </footer>
 
 <script>
-  /* ── Juegos por mes ──
-     Para agregar o corregir un juego, editá esta lista.
-     url: link al juego (dejar null si todavía no está publicado). */
-  const MONTHS = [
-    {
-      id: "septiembre", name: "Septiembre", participants: 19,
-      games: [
-        { title: "Salvaestain: El alcalde constructor", url: "https://salvaestain.vercel.app" },
-        { title: "Guardianes de Iporá", url: "https://guardianesipora.vercel.app" },
-        { title: "Chefs de comida saludable", url: "https://chefssaludable.vercel.app" },
-        { title: "Cónclave", url: "https://conclave-blue.vercel.app" },
-        { title: "Salvando a Uruguay", url: "https://salvandouruguay.vercel.app" },
-      ],
-    },
-    {
-      id: "octubre", name: "Octubre", participants: 28,
-      games: [
-        { title: "Estadio Limpio", url: "https://estadiolimpio.vercel.app" },
-        { title: "Juan Turbo: Un mundo a mi manera", url: "https://juanturbo.vercel.app" },
-        { title: "Pedro Manuel: Misión Océano Limpio", url: "https://oceanolimpio.vercel.app" },
-        { title: "Fast Alan: Delivery Nocturno", url: "https://fastalan.vercel.app" },
-        { title: "Máximo, guardián del agua", url: "https://maximo-kappa.vercel.app" },
-        { title: "Jack: Salvá la Isla", url: "https://salvaisla.vercel.app" },
-        { title: "Tinca: Guardián de las tres islas", url: "https://tinca-sandy.vercel.app" },
-        { title: "Merci Jane: Operación Río Limpio", url: "https://riolimpio.vercel.app" },
-        { title: "Leo Racing: Triple Circuito", url: "https://leoracing.vercel.app" },
-      ],
-    },
-    {
-      id: "noviembre", name: "Noviembre", participants: 26,
-      games: [
-        { title: "Enrique: Guardián de la Tierra", url: "https://guardian-de-la-tierra.vercel.app/" },
-        { title: "Pepito y Pepita: Guardianes del Juego Limpio", url: "https://guardianes-del-juego-limpio.vercel.app/" },
-        { title: "Facundo: Guardián del Río", url: "https://guardian-del-rio.vercel.app/" },
-        { title: "Flor: Palabras Limpias", url: "https://palabras-limpias.vercel.app" },
-        { title: "Eco-Héroes de Uruguay", url: "https://eco-heroes-xi.vercel.app" },
-        { title: "Mister Nickles: La Gran Limpieza", url: "https://mister-nickles.vercel.app" },
-        { title: "Super Arbi: Fútbol Sin Violencia", url: "https://super-arbi.vercel.app" },
-        { title: "Zidapep: Todos Juegan", url: "https://zidapep.vercel.app" },
-      ],
-    },
+  /* ── Temas y juegos ──
+     Para agregar o corregir un juego, editá estas listas.
+     theme: id de un tema de THEMES (o null si el juego no tiene un tema claro).
+     why: la problemática que aborda el juego, en pocas palabras. */
+  const THEMES = [
+    { id: "ambiente",    title: "Cuidar el ambiente",       desc: "Ríos, mar, playas y bosques limpios." },
+    { id: "convivencia", title: "Convivencia y juego limpio", desc: "Contra el bullying, la violencia y las malas palabras." },
+    { id: "inclusion",   title: "Inclusión",                desc: "Un mundo accesible donde todos juegan." },
+    { id: "comunidad",   title: "Barrio y ciudad",          desc: "Proteger el pueblo y moverse seguro." },
+    { id: "salud",       title: "Comer sano",               desc: "Alimentación saludable en la escuela." },
   ];
 
-  const COLORS = ["c-mint", "c-butter", "c-lilac", "c-sky", "c-rose"];
+  const GAMES = [
+    // Cuidar el ambiente
+    { theme: "ambiente", title: "Guardianes de Iporá", why: "La contaminación del Balneario Iporá: limpiar el bosque y sanar a los animales.", url: "https://guardianesipora.vercel.app" },
+    { theme: "ambiente", title: "Facundo: Guardián del Río", why: "Limpiar el Río Tacuarembó.", url: "https://guardian-del-rio.vercel.app/" },
+    { theme: "ambiente", title: "Merci Jane: Operación Río Limpio", why: "Un río abandonado que se volvió basurero.", url: "https://riolimpio.vercel.app" },
+    { theme: "ambiente", title: "Máximo, guardián del agua", why: "La basura que se tira al tajamar, al río y al océano.", url: "https://maximo-kappa.vercel.app" },
+    { theme: "ambiente", title: "Mister Nickles: La Gran Limpieza", why: "Limpiar el río antes de que se contamine el aire.", url: "https://mister-nickles.vercel.app" },
+    { theme: "ambiente", title: "Pedro Manuel: Misión Océano Limpio", why: "La basura en el mar, resuelta con ingenio e inventos.", url: "https://oceanolimpio.vercel.app" },
+    { theme: "ambiente", title: "Jack: Salvá la Isla", why: "Playas con basura e incendios forestales.", url: "https://salvaisla.vercel.app" },
+    { theme: "ambiente", title: "Tinca: Guardián de las tres islas", why: "La tala, el calor y la falta de agua: plantar y restaurar el bosque.", url: "https://tinca-sandy.vercel.app" },
+    { theme: "ambiente", title: "Salvando a Uruguay", why: "La contaminación en Tacuarembó, Montevideo, Paysandú y Maldonado.", url: "https://salvandouruguay.vercel.app" },
+    { theme: "ambiente", title: "Eco-Héroes de Uruguay", why: "La basura en los lugares más queridos del país.", url: "https://eco-heroes-xi.vercel.app" },
+    { theme: "ambiente", title: "Estadio Limpio", why: "La basura que queda en la cancha después del partido.", url: "https://estadiolimpio.vercel.app" },
+    { theme: "ambiente", title: "Enrique: Guardián de la Tierra", why: "La contaminación del planeta.", url: "https://guardian-de-la-tierra.vercel.app/" },
+    // Convivencia y juego limpio
+    { theme: "convivencia", title: "Pepito y Pepita: Guardianes del Juego Limpio", why: "El bullying en el fútbol.", url: "https://guardianes-del-juego-limpio.vercel.app/" },
+    { theme: "convivencia", title: "Super Arbi: Fútbol Sin Violencia", why: "La violencia en el fútbol, en el Estadio Goyenola.", url: "https://super-arbi.vercel.app" },
+    { theme: "convivencia", title: "Flor: Palabras Limpias", why: "Superar obstáculos sin decir malas palabras.", url: "https://palabras-limpias.vercel.app" },
+    // Inclusión
+    { theme: "inclusion", title: "Juan Turbo: Un mundo a mi manera", why: "La accesibilidad: rampas para que Juan llegue a su casa y su escuela en silla de ruedas.", url: "https://juanturbo.vercel.app" },
+    { theme: "inclusion", title: "Zidapep: Todos Juegan", why: "Que nadie se quede en el banco: todos tienen un talento.", url: "https://zidapep.vercel.app" },
+    // Barrio y ciudad
+    { theme: "comunidad", title: "Salvaestain: El alcalde constructor", why: "Proteger al pueblo de los desastres naturales.", url: "https://salvaestain.vercel.app" },
+    { theme: "comunidad", title: "Fast Alan: Delivery Nocturno", why: "Calles oscuras, cortadas y con basura en el barrio.", url: "https://fastalan.vercel.app" },
+    // Comer sano
+    { theme: "salud", title: "Chefs de comida saludable", why: "Comida saludable para los niños de la escuela.", url: "https://chefssaludable.vercel.app" },
+    // Otros juegos
+    { theme: null, title: "Cónclave", why: "Un juego de misterio y secretos.", url: "https://conclave-blue.vercel.app" },
+    { theme: null, title: "Leo Racing: Triple Circuito", why: "Un juego de carreras.", url: "https://leoracing.vercel.app" },
+  ];
+
+  const COLOR = { ambiente: "c-mint", convivencia: "c-rose", inclusion: "c-lilac", comunidad: "c-sky", salud: "c-butter" };
+  const OTHER = ["c-butter", "c-sky"];
   const arrow = '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
-  const esc = s => s.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
   const initial = t => (t.match(/[A-Za-zÁÉÍÓÚÑáéíóúñ0-9]/) || ["★"])[0].toUpperCase();
 
-  const tabs = document.getElementById("month-tabs");
-  const root = document.getElementById("months");
-  let total = 0, colorIdx = 0;
+  const themesEl = document.getElementById("themes");
+  const gamesEl = document.getElementById("games");
+  const titleEl = document.getElementById("games-title");
+  const showAll = document.getElementById("show-all");
 
-  MONTHS.forEach(m => {
-    total += m.games.length;
-    tabs.insertAdjacentHTML("beforeend", `<a href="#${m.id}">${m.name}</a>`);
+  themesEl.innerHTML = THEMES.map(t => {
+    const n = GAMES.filter(g => g.theme === t.id).length;
+    return `<button class="theme th-${t.id}" data-theme="${t.id}" aria-pressed="false">
+      <span class="count">${n}</span><span class="t">${esc(t.title)}</span><span class="d">${esc(t.desc)}</span>
+    </button>`;
+  }).join("");
 
-    const card = g => {
-      const c = COLORS[colorIdx++ % COLORS.length];
-      const inner = `<span class="tile" aria-hidden="true">${initial(g.title)}</span>
-                     <span class="name">${esc(g.title)}</span>`;
-      return g.url
-        ? `<a class="game ${c}" href="${esc(g.url)}" target="_blank" rel="noopener">${inner}<span class="go" aria-hidden="true">${arrow}</span></a>`
-        : `<div class="game ${c} soon">${inner}<span class="go">pronto</span></div>`;
-    };
-    // Agrupa por turno si los juegos lo indican, manteniendo el orden de la lista.
-    const groups = [];
-    m.games.forEach(g => {
-      const key = g.turno || "";
-      let grp = groups.find(x => x.key === key);
-      if (!grp) groups.push(grp = { key, games: [] });
-      grp.games.push(g);
-    });
-    const cards = m.games.length
-      ? groups.map(grp =>
-          (grp.key ? `<p class="turno">${esc(grp.key)} · ${grp.games.length} juegos</p>` : "") +
-          `<div class="games">${grp.games.map(card).join("")}</div>`
-        ).join("")
-      : `<p class="intro" style="font-family:var(--mono);font-size:14px">Los juegos de esta edición se publican pronto.</p>`;
+  let other = 0;
+  gamesEl.innerHTML = GAMES.map(g => {
+    const c = COLOR[g.theme] || OTHER[other++ % OTHER.length];
+    const inner = `<span class="tile" aria-hidden="true">${initial(g.title)}</span>
+      <span class="txt"><span class="name">${esc(g.title)}</span><span class="why">${esc(g.why)}</span></span>`;
+    return g.url
+      ? `<a class="game ${c}" data-theme="${g.theme || ""}" href="${esc(g.url)}" target="_blank" rel="noopener">${inner}<span class="go" aria-hidden="true">${arrow}</span></a>`
+      : `<div class="game ${c} soon" data-theme="${g.theme || ""}">${inner}<span class="go">pronto</span></div>`;
+  }).join("");
 
-    root.insertAdjacentHTML("beforeend", `
-      <div class="month" id="${m.id}">
-        <div class="month-head">
-          <h3>${m.name}</h3>
-          <p>${m.participants} creadores · ${m.games.length} ${m.games.length === 1 ? "juego" : "juegos"}</p>
-        </div>
-        ${cards}
-      </div>`);
+  const allTitle = `Los ${GAMES.length} juegos`;
+  function select(id) {
+    themesEl.querySelectorAll(".theme").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.theme === id)));
+    gamesEl.querySelectorAll(".game").forEach(el => { el.hidden = !!id && el.dataset.theme !== id; });
+    const t = THEMES.find(x => x.id === id);
+    titleEl.textContent = t ? t.title : allTitle;
+    showAll.hidden = !id;
+  }
+  let current = null;
+  themesEl.addEventListener("click", e => {
+    const b = e.target.closest(".theme"); if (!b) return;
+    current = current === b.dataset.theme ? null : b.dataset.theme;
+    select(current);
+    document.querySelector(".games-bar").scrollIntoView({ behavior: "smooth", block: "start" });
   });
+  showAll.addEventListener("click", () => { current = null; select(null); });
+  select(null);
 
-  document.getElementById("stat-games").textContent = total || "–";
+  document.getElementById("stat-games").textContent = GAMES.length;
+  document.getElementById("stat-themes").textContent = THEMES.length;
 </script>
 </body>
 </html>
